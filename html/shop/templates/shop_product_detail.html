@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Product Detail{% endblock %}
+{% block content %}
+<div class="space-y-6">
+	<div class="flex items-center justify-between gap-4">
+		<div>
+			<div class="text-sm text-slate-600">
+				<a href="/shop/" class="no-underline hover:underline">Shop</a>
+				<span class="px-1">/</span>
+				<a href="/shop/product-list/" class="no-underline hover:underline">Products</a>
+				<span class="px-1">/</span>
+				<span class="text-slate-700">Detail</span>
+			</div>
+			<h1>{{ product.name }}</h1>
+		</div>
+		<div class="flex items-center gap-2">
+			<a href="/shop/product-list/" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 no-underline hover:bg-slate-50">Product List</a>
+			<a href="/shop/" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 no-underline hover:bg-slate-50">Shop Home</a>
+		</div>
+	</div>
+
+	<section class="rounded-lg border border-slate-200 bg-white p-6">
+		<dl class="grid gap-4 sm:grid-cols-2">
+			<div>
+				<dt class="text-sm text-slate-600">Price</dt>
+				<dd class="mt-1 text-lg font-semibold text-slate-900">${{ product.price }}</dd>
+			</div>
+		</dl>
+		<div class="mt-4">
+			<h2 class="mb-2">Description</h2>
+			<p class="text-slate-700">{{ product.description }}</p>
+		</div>
+	</section>
+</div>
+{% endblock %}

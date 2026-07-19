@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Django Template Control Flow Examples{% endblock %}
+{% block content %}
+<div class="space-y-6">
+    <div class="flex items-center justify-between gap-4">
+        <div>
+            <div class="text-sm text-slate-600">
+                <a href="/blog/" class="no-underline hover:underline">Blog</a>
+                <span class="px-1">/</span>
+                <span class="text-slate-700">Control Flow</span>
+            </div>
+            <h1>Control Flow Examples</h1>
+            <p class="mt-1 text-slate-600">Common template tags demonstrated in one page.</p>
+        </div>
+        <a href="/blog/" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 no-underline hover:bg-slate-50">Back</a>
+    </div>
+
+    <section class="rounded-lg border border-slate-200 bg-white p-6 space-y-3">
+        <h2><code>&#123;% if %&#125;...&#123;% else %&#125;</code></h2>
+        {% if user %}
+            <p class="text-slate-700">Hello, <span class="font-semibold">{{ user }}</span>!</p>
+        {% else %}
+            <p class="text-slate-700">Hello, guest!</p>
+        {% endif %}
+    </section>
+
+    <section class="rounded-lg border border-slate-200 bg-white p-6 space-y-4">
+        <h2><code>&#123;% for %&#125;...&#123;% empty %&#125;</code></h2>
+        <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+                <h3 class="mb-2">items</h3>
+                <ul class="list-disc pl-5 text-slate-700 space-y-1">
+                    {% for item in items %}
+                        <li>{{ item }}</li>
+                    {% empty %}
+                        <li class="text-slate-500">No items found.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div>
+                <h3 class="mb-2">empty_list</h3>
+                <ul class="list-disc pl-5 text-slate-700 space-y-1">
+                    {% for item in empty_list %}
+                        <li>{{ item }}</li>
+                    {% empty %}
+                        <li class="text-slate-500">No items in empty_list.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="rounded-lg border border-slate-200 bg-white p-6 space-y-3">
+        <h2><code>&#123;% with %&#125;</code></h2>
+        {% with full_id=section|add:"-"|add:category|add:"-"|add:item_id|stringformat:"s" %}
+            <p class="text-slate-700">Full ID: <span class="font-mono">{{ full_id }}</span></p>
+        {% endwith %}
+    </section>
+
+    <section class="rounded-lg border border-slate-200 bg-white p-6 space-y-3">
+        <h2><code>&#123;% cycle %&#125;</code></h2>
+        <div class="overflow-x-auto">
+            <table class="min-w-full border border-slate-200 text-sm">
+                <tbody>
+                    {% for color in color_rows %}
+                        <tr class="{% cycle 'bg-emerald-50' 'bg-white' %}">
+                            <td class="border-t border-slate-200 px-3 py-2 text-slate-700">{{ color }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="rounded-lg border border-slate-200 bg-white p-6 space-y-3">
+        <h2><code>&#123;% firstof %&#125;</code></h2>
+        <p class="text-slate-700">First non-empty: <span class="font-mono">{% firstof var1 var2 var3 "No value" %}</span></p>
+    </section>
+
+    <section class="rounded-lg border border-slate-200 bg-white p-6 space-y-3">
+        <h2><code>&#123;% now &quot;DATE_FORMAT&quot; %&#125;</code></h2>
+        <p class="text-slate-700">Current date: <span class="font-mono">{% now "Y-m-d H:i" %}</span></p>
+    </section>
+
+    <section class="rounded-lg border border-slate-200 bg-white p-6 space-y-3">
+        <h2><code>&#123;% verbatim %&#125;</code></h2>
+        <pre class="overflow-x-auto rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700"><code>{% verbatim %}
+This will not be parsed: {{ user }} or {% if user %}...
+{% endverbatim %}</code></pre>
+    </section>
+
+    <section class="rounded-lg border border-slate-200 bg-white p-6 space-y-3">
+        <h2><code>&#123;% autoescape on/off %&#125;</code></h2>
+        <div class="space-y-2">
+            <p class="text-slate-700">Autoescape on (default): <span class="font-mono">{{ unsafe_html }}</span></p>
+            {% autoescape off %}
+            <p class="text-slate-700">Autoescape off: <span class="font-mono">{{ unsafe_html }}</span></p>
+            {% endautoescape %}
+        </div>
+    </section>
+</div>
+{% endblock %}

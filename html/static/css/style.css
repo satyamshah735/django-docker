@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@layer base {
+    body {
+        @apply bg-slate-50 text-slate-900 antialiased;
+    }
+
+    main a {
+        @apply text-blue-700 underline-offset-4 hover:underline;
+    }
+
+    h1 {
+        @apply text-3xl font-semibold tracking-tight;
+    }
+
+    h2 {
+        @apply text-2xl font-semibold tracking-tight;
+    }
+
+    h3 {
+        @apply text-lg font-semibold;
+    }
+
+    code {
+        @apply rounded bg-slate-100 px-1 py-0.5 font-mono text-[0.9em];
+    }
+
+    hr {
+        @apply border-slate-200;
+    }
+}
+
+/*
+    To customize global styles (e.g., fonts), extend your tailwind.config.js:
+    theme: {
+        extend: {
+            fontFamily: {
+                sans: ['Arial', 'ui-sans-serif', 'system-ui', ...],
+            },
+        },
+    }
+*/

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Blog Post Detail{% endblock %}
+{% block content %}
+<div class="space-y-6">
+	<div class="flex items-center justify-between gap-4">
+		<div>
+			<div class="text-sm text-slate-600">
+				<a href="/blog/" class="no-underline hover:underline">Blog</a>
+				<span class="px-1">/</span>
+				<span class="text-slate-700">Post</span>
+			</div>
+			<h1>Blog Post Detail</h1>
+		</div>
+		<a href="/blog/" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 no-underline hover:bg-slate-50">Back</a>
+	</div>
+
+	<section class="rounded-lg border border-slate-200 bg-white p-6">
+		<dl class="grid gap-4 sm:grid-cols-2">
+			<div>
+				<dt class="text-sm text-slate-600">Post ID</dt>
+				<dd class="mt-1 font-semibold text-slate-900">{{ post_id }}</dd>
+			</div>
+		</dl>
+	</section>
+</div>
+{% endblock %}

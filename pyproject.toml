@@ -1,0 +1,54 @@
+[tool.poetry]
+name = "djangotutorial"
+version = "1.0.0"
+description = "A Dockerized Django environment."
+authors = ["Your Name <you@example.com>"]
+readme = "README.md"
+
+# ONLY production packages go here
+[tool.poetry.dependencies]
+python = "^3.14"
+Django = "^6.0.4"
+psycopg = {extras = ["binary", "pool"], version = "^3.3.3"}
+redis = "^7.4.0"
+django-environ = "^0.13.0"
+gunicorn = "^25.3.0"
+celery = "^5.6.3" # Included as standard for Django+Redis task queuing
+python-dotenv = "^1.0.1"
+pillow="^12.2.0"
+djangorestframework="^3.17.1"
+
+# Development/Testing packages go here
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.15.11"
+pytest-django = "^4.12.0"
+coverage = "^7.13.5"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+# --- PYTEST CONFIGURATION ---
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "djangotutorial.settings"
+python_files = ["tests.py", "test_*.py", "*_tests.py"]
+testpaths = ["."]
+
+# --- COVERAGE CONFIGURATION ---
+[tool.coverage.run]
+branch = true
+source = ["."]
+omit = ["*/migrations/*", "manage.py", "djangotutorial/wsgi.py", "djangotutorial/asgi.py"]
+
+# --- RUFF CONFIGURATION ---
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "DJ"] # DJ = Django specific linting rules
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

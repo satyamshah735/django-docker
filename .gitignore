@@ -1,0 +1,36 @@
+# Python
+html/__pycache__/
+html/*.py[cod]
+html/*$py.class
+html/*.so
+html/.Python
+html/env/
+html/build/
+html/develop-eggs/
+html/dist/
+html/downloads/
+html/eggs/
+html/.eggs/
+html/lib/
+html/lib64/
+html/parts/
+html/sdist/
+html/var/
+html/wheels/
+html/.venv/
+html/poetry.lock
+
+# Django
+html/*.log
+html/local_settings.py
+html/db.sqlite3
+html/db.sqlite3-journal
+html/media/
+
+# Node.js
+html/node_modules/
+
+# Docker/Env
+html/.env
+
+html/pyproject.toml

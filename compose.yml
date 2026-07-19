@@ -1,0 +1,100 @@
+networks:
+  djangotutorial-network:
+    name: djangotutorial-network
+    driver: bridge
+    external: true
+
+volumes:
+  djangotutorial-mailpit-data:
+    name: 325bc22d7488e4557a6f26dc824756fe
+    external: false
+  djangotutorial-redis-data:
+    name: e209ecedfb90c3c25c9d8ec13ea80baf
+    external: false
+  djangotutorial-postgres-data:
+    name: 7ec74f680a656fc17bdf1fa408c3ac41
+    external: false
+
+x-common-env: &common-env
+  DATABASE_URL: postgres://django_user:7be08228142452bf@postgres-server:5432/django_db
+  REDIS_URL: redis://:11415c672609f8a7@redis-server:6379/0
+  DJANGO_SETTINGS_MODULE: djangotutorial.settings
+  DEBUG: ${DEBUG:-0}
+  SECRET_KEY: ${SECRET_KEY}
+
+services:
+  mailpit-server:
+    image: axllent/mailpit:v1.28
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    volumes:
+      - djangotutorial-mailpit-data:/data
+    networks:
+      - djangotutorial-network
+    restart: unless-stopped
+
+  redis-server:
+    image: redis:7.2
+    command: ["redis-server", "--requirepass", "11415c672609f8a7"]
+    volumes:
+      - djangotutorial-redis-data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - djangotutorial-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "11415c672609f8a7", "ping"]
+      interval: 10s
+    restart: unless-stopped
+
+  postgres-server:
+    image: postgres:17.7
+    volumes:
+      - djangotutorial-postgres-data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: django_db
+      POSTGRES_USER: django_user
+      POSTGRES_PASSWORD: 7be08228142452bf
+    ports:
+      - "5432:5432"
+    networks:
+      - djangotutorial-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U django_user -d django_db"]
+      interval: 10s
+      retries: 5
+    restart: unless-stopped
+
+  api-server:
+    build:
+      context: .
+      dockerfile: .docker/django/Dockerfile
+      target: dev # Switch to 'prod' for production deployment
+      args:
+        APPLICATION_GID: ${APPLICATION_GID:-1000}
+        APPLICATION_UID: ${APPLICATION_UID:-1000}
+    image: djangotutorial-api:latest
+    volumes:
+      - "./html/:/app"
+      - "./pyproject.toml:/app/pyproject.toml:ro"
+    env_file:
+      - ./html/.env
+    ports:
+      - "8080:8080" # Standard Django port
+    environment:
+      <<: *common-env
+    networks:
+      - djangotutorial-network
+    depends_on:
+      postgres-server:
+        condition: service_healthy
+      redis-server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
